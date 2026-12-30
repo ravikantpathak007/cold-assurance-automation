@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "AuthSession",
+  "type": "object",
+  "required": ["authenticated", "authMode", "idpConfigured"],
+  "properties": {
+    "authenticated": { "type": "boolean" },
+    "authMode": { "type": "string" },
+    "idpConfigured": { "type": "boolean" },
+    "idp": { "type": "string" }
+  },
+  "additionalProperties": true
+}

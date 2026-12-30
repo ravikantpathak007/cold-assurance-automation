@@ -1,0 +1,21 @@
+Test Case ID,Role,Module,Scenario,Automatable,Priority,Notes,Status
+GAP-001,Production Head,Chrome,Facility/fleet filter open + change selection,Yes,P0,Visible on all PH modules,Automated
+GAP-002,Production Head,Chrome,Period filter open + change selection,Yes,P0,Visible on all PH modules,Automated
+GAP-003,Production Head,Chrome,Notifications panel opens,Yes,P1,,Automated
+GAP-004,Production Head,Profile,My profile fields + validation without unsafe save,Yes,P1,Save optional/careful,Automated
+GAP-005,Production Head,Assets,Asset label search + location + Needs attention/Monitoring gaps filters,Yes,P0,,Automated
+GAP-006,Production Head,Assets,Inspect asset opens detail/diagnostics cues,Yes,P0,,Automated
+GAP-007,Production Head,Alarms,Default policy/WhatsApp/rooms/cases controls visible WITHOUT save,Yes,P0,Do not click Save,Automated
+GAP-008,Production Head,Alarms,Cold storage cases state filter,Yes,P1,,Automated
+GAP-009,Production Head,History,Reporting period + compare-by + metric selects,Yes,P0,,Automated
+GAP-010,Production Head,Reports,Open each of 4 report type tiles (Door/Power/Recurring/Complaint),Yes,P0,,Automated
+GAP-011,Production Head,Maintenance,Equipment dropdown + Selected/All + Sensor details,Yes,P0,,Automated
+GAP-012,Production Head,Map,Street/Satellite/Traffic/Fit fleet + site inventory links,Yes,P1,,Automated
+GAP-013,Production Head,Administration,Switch Employee/Plant/Operational settings/Monitoring estate,Yes,P0,,Automated
+GAP-014,Production Head,Administration,Employee/plant form client validation without submit,Yes,P0,No create/deactivate,Automated
+GAP-015,Org Superadmin,Organisation,Platform routes #/platform/dashboard|tenants|create,Yes,P0,AppRoutes updated,Automated
+GAP-016,Org Superadmin,Organisation,Dashboard KPI cards + API-not-available empty states,Yes,P0,,Automated
+GAP-017,Org Superadmin,Organisation,Tenants list search/status/rows/View details,Yes,P0,,Automated
+GAP-018,Org Superadmin,Organisation,Create tenant form fields + code validation without submit,Yes,P0,Do not create on shared QA,Automated
+GAP-019,Org Superadmin,RBAC,Facility/fleet disabled for Org Superadmin,Yes,P0,,Automated
+GAP-020,Other roles,RBAC,Viewer/Technician/Delivery Manager/Transport Operator landings,No-Blocked,P0,No credentials configured,Blocked

@@ -1,0 +1,156 @@
+# Cold Assurance QA Automation — Azure DevOps pipeline
+#
+# Required setup (document / configure in Azure DevOps before enabling):
+#   1. Agent pool with JDK 17, Maven 3.9+, Chrome (for UI jobs)
+#   2. Variable group e.g. "cold-assurance-qa-secrets" containing:
+#        CA_AUTH_TOKEN (secret) — approved test session token when available
+#        CA_DB_PASSWORD (secret) — only if DB validation is enabled
+#        CA_MQTT_PASSWORD (secret) — only for approved isolated MQTT broker
+#   3. Service connection / permissions to publish pipeline artifacts
+#   4. Do NOT store passwords in this YAML or in committed property files
+#
+# This YAML does not assume a specific agent pool name or variable group exists.
+
+trigger:
+  branches:
+    include:
+      - main
+      - develop
+
+pr:
+  branches:
+    include:
+      - main
+      - develop
+
+variables:
+  javaVersion: '17'
+  mavenOptions: '-Xmx1024m'
+  # Override in pipeline UI / variable group as needed
+  environment: 'qa'
+  browser: 'chrome'
+  headless: 'true'
+
+stages:
+  - stage: Smoke
+    displayName: Smoke tests
+    jobs:
+      - job: SmokeJob
+        displayName: Maven smoke suite
+        pool:
+          vmImage: 'ubuntu-latest'
+          # Replace with a self-hosted pool name when Chrome + corporate network access is required:
+          # name: 'your-agent-pool'
+        steps:
+          - task: JavaToolInstaller@0
+            inputs:
+              versionSpec: $(javaVersion)
+              jdkArchitectureOption: 'x64'
+              jdkSourceOption: 'PreInstalled'
+
+          - task: Maven@4
+            displayName: 'mvn clean test -Pbvt'
+            inputs:
+              mavenPomFile: 'pom.xml'
+              goals: 'clean test'
+              options: >-
+                -Pbvt
+                -Denvironment=$(environment)
+                -Dbrowser=$(browser)
+                -Dheadless=$(headless)
+                $(mavenOptions)
+              publishJUnitResults: true
+              testResultsFiles: '**/surefire-reports/TEST-*.xml'
+              javaHomeOption: 'JDKVersion'
+              jdkVersionOption: '1.17'
+            env:
+              CA_AUTH_TOKEN: $(CA_AUTH_TOKEN)
+              CA_ENVIRONMENT: $(environment)
+
+          - task: PublishPipelineArtifact@1
+            displayName: Publish HTML suite report
+            condition: always()
+            inputs:
+              targetPath: 'reports'
+              artifact: 'html-reports-bvt'
+            continueOnError: true
+
+          - task: PublishPipelineArtifact@1
+            displayName: Publish Allure results
+            condition: always()
+            inputs:
+              targetPath: 'target/allure-results'
+              artifact: 'allure-results-bvt'
+
+          - task: PublishPipelineArtifact@1
+            displayName: Publish screenshots
+            condition: always()
+            inputs:
+              targetPath: 'screenshots'
+              artifact: 'screenshots-smoke'
+              # Succeed even if no failures produced screenshots
+            continueOnError: true
+
+          - task: PublishPipelineArtifact@1
+            displayName: Publish logs
+            condition: always()
+            inputs:
+              targetPath: 'logs'
+              artifact: 'logs-smoke'
+            continueOnError: true
+
+  - stage: Regression
+    displayName: Regression tests
+    dependsOn: Smoke
+    condition: and(succeeded(), eq(variables['Build.Reason'], 'Schedule'))
+    # Or remove the Schedule condition and trigger via pipeline parameters.
+    jobs:
+      - job: RegressionJob
+        displayName: Maven regression suite
+        pool:
+          vmImage: 'ubuntu-latest'
+        steps:
+          - task: JavaToolInstaller@0
+            inputs:
+              versionSpec: $(javaVersion)
+              jdkArchitectureOption: 'x64'
+              jdkSourceOption: 'PreInstalled'
+
+          - task: Maven@4
+            displayName: 'mvn clean test -Pregression'
+            inputs:
+              mavenPomFile: 'pom.xml'
+              goals: 'clean test'
+              options: >-
+                -Pregression
+                -Denvironment=$(environment)
+                -Dbrowser=$(browser)
+                -Dheadless=$(headless)
+                $(mavenOptions)
+              publishJUnitResults: true
+              testResultsFiles: '**/surefire-reports/TEST-*.xml'
+              javaHomeOption: 'JDKVersion'
+              jdkVersionOption: '1.17'
+            env:
+              CA_AUTH_TOKEN: $(CA_AUTH_TOKEN)
+              CA_ENVIRONMENT: $(environment)
+
+          - task: PublishPipelineArtifact@1
+            condition: always()
+            inputs:
+              targetPath: 'target/allure-results'
+              artifact: 'allure-results-regression'
+
+          - task: PublishPipelineArtifact@1
+            condition: always()
+            inputs:
+              targetPath: 'screenshots'
+              artifact: 'screenshots-regression'
+            continueOnError: true
+
+          - task: PublishPipelineArtifact@1
+            condition: always()
+            inputs:
+              targetPath: 'logs'
+              artifact: 'logs-regression'
+            continueOnError: true
