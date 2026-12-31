@@ -1,6 +1,6 @@
 package com.coldassurance.pages;
 
-import com.coldassurance.config.AppRoutes;
+import com.coldassurance.constants.FrameworkEnums.AppRoute;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.Select;
 
@@ -43,12 +43,12 @@ public class AlarmsPage extends WorkspacePage {
 
     @Override
     public String expectedHashFragment() {
-        return AppRoutes.ALARMS;
+        return AppRoute.ALARMS.path();
     }
 
     @Override
     public String moduleDisplayName() {
-        return AppRoutes.NAME_ALARMS;
+        return AppRoute.ALARMS.displayName();
     }
 
     public AlarmsPage open() {

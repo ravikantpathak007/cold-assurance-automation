@@ -1,6 +1,6 @@
 package com.coldassurance.pages;
 
-import com.coldassurance.config.AppRoutes;
+import com.coldassurance.constants.FrameworkEnums.AppRoute;
 import com.coldassurance.utils.WaitUtils;
 import org.openqa.selenium.By;
 
@@ -19,12 +19,12 @@ public class IncidentsAndQAPage extends WorkspacePage {
 
     @Override
     public String expectedHashFragment() {
-        return AppRoutes.INCIDENTS_AND_QA;
+        return AppRoute.INCIDENTS_AND_QA.path();
     }
 
     @Override
     public String moduleDisplayName() {
-        return AppRoutes.NAME_INCIDENTS_QA;
+        return AppRoute.INCIDENTS_AND_QA.displayName();
     }
 
     public IncidentsAndQAPage open() {

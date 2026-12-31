@@ -1,6 +1,6 @@
 package com.coldassurance.tests.rbac;
 
-import com.coldassurance.config.AppRoutes;
+import com.coldassurance.constants.FrameworkEnums.AppRoute;
 import com.coldassurance.config.TestRole;
 import com.coldassurance.pages.GatewayLoginFlow;
 import com.coldassurance.pages.NavigationPage;
@@ -26,7 +26,7 @@ public class RoleLandingRbacTest extends BaseUiTest {
                 "Production Head should land in an authenticated shell");
         TriageBoardPage triage = new TriageBoardPage().open();
         Assert.assertTrue(triage.isLoaded(), "Production Head should access Triage board");
-        Assert.assertTrue(new NavigationPage().isNavLinkVisible(AppRoutes.NAME_TRIAGE)
+        Assert.assertTrue(new NavigationPage().isNavLinkVisible(AppRoute.TRIAGE_BOARD.displayName())
                         || triage.isBoardSectionVisible(),
                 "Operational Triage nav or board should be available");
     }
@@ -43,7 +43,7 @@ public class RoleLandingRbacTest extends BaseUiTest {
                         || org.isOrganisationHomeHeadingVisible()
                         || new GatewayLoginFlow().isAuthenticatedShellVisible(),
                 "Org Superadmin should see organisation/platform shell after sign-in");
-        Assert.assertFalse(new NavigationPage().isNavLinkVisible(AppRoutes.NAME_TRIAGE),
+        Assert.assertFalse(new NavigationPage().isNavLinkVisible(AppRoute.TRIAGE_BOARD.displayName()),
                 "Org Superadmin must not see Triage board operational nav");
     }
 }

@@ -1,5 +1,6 @@
 package com.coldassurance.api;
 
+import com.coldassurance.constants.FrameworkEnums.HttpHeader;
 import com.coldassurance.reporting.ApiAttachment;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.response.Response;
@@ -26,9 +27,9 @@ public final class ResponseValidator {
     }
 
     public static String requireRequestId(Response response) {
-        String requestId = response.getHeader(ApiEndpoints.HEADER_REQUEST_ID);
-        Assert.assertNotNull(requestId, "Missing " + ApiEndpoints.HEADER_REQUEST_ID + " header");
-        Assert.assertFalse(requestId.isBlank(), "Blank " + ApiEndpoints.HEADER_REQUEST_ID);
+        String requestId = response.getHeader(HttpHeader.REQUEST_ID.value());
+        Assert.assertNotNull(requestId, "Missing " + HttpHeader.REQUEST_ID.value() + " header");
+        Assert.assertFalse(requestId.isBlank(), "Blank " + HttpHeader.REQUEST_ID.value());
         return requestId;
     }
 

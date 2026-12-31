@@ -1,11 +1,11 @@
 package com.coldassurance.pages;
 
-import com.coldassurance.config.AppRoutes;
+import com.coldassurance.constants.FrameworkEnums.AppRoute;
+import com.coldassurance.constants.FrameworkEnums.ReportType;
 import com.coldassurance.utils.WaitUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
-import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -31,21 +31,18 @@ public class ReportsPage extends WorkspacePage {
     private static final By CLOSE_DIALOG =
             By.xpath("//button[@aria-label='Close' or normalize-space()='Close' or contains(@aria-label,'Close')]");
 
-    public static final List<String> REPORT_TYPES = Arrays.asList(
-            "Door openings",
-            "Power interruptions",
-            "Recurring problems",
-            "Asset complaint"
-    );
+    /** @deprecated Use {@link ReportType#labels()} instead. */
+    @Deprecated
+    public static final List<String> REPORT_TYPES = ReportType.labels();
 
     @Override
     public String expectedHashFragment() {
-        return AppRoutes.REPORTS;
+        return AppRoute.REPORTS.path();
     }
 
     @Override
     public String moduleDisplayName() {
-        return AppRoutes.NAME_REPORTS;
+        return AppRoute.REPORTS.displayName();
     }
 
     public ReportsPage open() {
@@ -78,7 +75,7 @@ public class ReportsPage extends WorkspacePage {
 
     public int countReportTypeTiles() {
         int count = 0;
-        for (String type : REPORT_TYPES) {
+        for (String type : ReportType.labels()) {
             if (!driver().findElements(By.xpath(
                     "//button[contains(normalize-space(.),'" + type + "')]")).isEmpty()) {
                 count++;

@@ -1,6 +1,6 @@
 package com.coldassurance.pages;
 
-import com.coldassurance.config.AppRoutes;
+import com.coldassurance.constants.FrameworkEnums.AppRoute;
 import org.openqa.selenium.By;
 
 /**
@@ -18,16 +18,16 @@ public class ProfilePage extends WorkspacePage {
 
     @Override
     public String expectedHashFragment() {
-        return AppRoutes.PROFILE;
+        return AppRoute.PROFILE.path();
     }
 
     @Override
     public String moduleDisplayName() {
-        return "My profile";
+        return AppRoute.PROFILE.displayName();
     }
 
     public ProfilePage open() {
-        navigateToHash(AppRoutes.asHash(AppRoutes.PROFILE));
+        navigateToHash(AppRoute.PROFILE.asHash());
         waitForApplicationShell();
         return this;
     }

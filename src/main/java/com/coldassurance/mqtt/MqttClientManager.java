@@ -2,7 +2,7 @@ package com.coldassurance.mqtt;
 
 import com.coldassurance.config.ConfigReader;
 import com.coldassurance.config.EnvironmentConfig;
-import com.coldassurance.config.FrameworkConstants;
+import com.coldassurance.constants.FrameworkEnums.ConfigKey;
 import com.coldassurance.utils.LoggerUtil;
 import org.apache.logging.log4j.Logger;
 import org.eclipse.paho.client.mqttv3.MqttClient;
@@ -53,7 +53,7 @@ public final class MqttClientManager implements AutoCloseable {
         options.setKeepAliveInterval(keepAlive);
 
         config.getOptional("mqtt.username").ifPresent(options::setUserName);
-        config.getOptional(FrameworkConstants.KEY_MQTT_PASSWORD)
+        config.getOptional(ConfigKey.MQTT_PASSWORD.key())
                 .ifPresent(password -> options.setPassword(password.toCharArray()));
 
         LOG.info("Connecting MQTT clientId={} broker={}", clientId, brokerUrl);

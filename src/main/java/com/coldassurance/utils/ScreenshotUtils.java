@@ -1,6 +1,6 @@
 package com.coldassurance.utils;
 
-import com.coldassurance.config.FrameworkConstants;
+import com.coldassurance.constants.FrameworkEnums.ArtifactDir;
 import com.coldassurance.driver.DriverManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.OutputType;
@@ -44,7 +44,7 @@ public final class ScreenshotUtils {
             return null;
         }
         try {
-            Path dir = Paths.get(FrameworkConstants.SCREENSHOT_DIR);
+            Path dir = Paths.get(ArtifactDir.SCREENSHOTS.path());
             Files.createDirectories(dir);
             String safeName = testName.replaceAll("[^a-zA-Z0-9-_]", "_");
             Path file = dir.resolve(safeName + "_" + TS.format(LocalDateTime.now()) + ".png");

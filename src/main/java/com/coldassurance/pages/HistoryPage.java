@@ -1,6 +1,6 @@
 package com.coldassurance.pages;
 
-import com.coldassurance.config.AppRoutes;
+import com.coldassurance.constants.FrameworkEnums.AppRoute;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
@@ -32,12 +32,12 @@ public class HistoryPage extends WorkspacePage {
 
     @Override
     public String expectedHashFragment() {
-        return AppRoutes.HISTORY;
+        return AppRoute.HISTORY.path();
     }
 
     @Override
     public String moduleDisplayName() {
-        return AppRoutes.NAME_HISTORY;
+        return AppRoute.HISTORY.displayName();
     }
 
     public HistoryPage open() {

@@ -1,6 +1,6 @@
 package com.coldassurance.pages;
 
-import com.coldassurance.config.AppRoutes;
+import com.coldassurance.constants.FrameworkEnums.AppRoute;
 import org.openqa.selenium.By;
 
 /**
@@ -28,12 +28,12 @@ public class MapPage extends WorkspacePage {
 
     @Override
     public String expectedHashFragment() {
-        return AppRoutes.MAP;
+        return AppRoute.MAP.path();
     }
 
     @Override
     public String moduleDisplayName() {
-        return AppRoutes.NAME_MAP;
+        return AppRoute.MAP.displayName();
     }
 
     public MapPage open() {

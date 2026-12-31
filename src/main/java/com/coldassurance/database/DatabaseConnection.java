@@ -1,7 +1,7 @@
 package com.coldassurance.database;
 
 import com.coldassurance.config.ConfigReader;
-import com.coldassurance.config.FrameworkConstants;
+import com.coldassurance.constants.FrameworkEnums.ConfigKey;
 import com.coldassurance.utils.LoggerUtil;
 import org.apache.logging.log4j.Logger;
 
@@ -31,7 +31,7 @@ public final class DatabaseConnection implements AutoCloseable {
                         "db.jdbc.url / CA_DB_JDBC_URL is not configured. "
                                 + "Confirm database engine and connection string with development."));
         String username = config.getOptional("db.username").orElse("");
-        String password = config.getOptional(FrameworkConstants.KEY_DB_PASSWORD).orElse("");
+        String password = config.getOptional(ConfigKey.DB_PASSWORD.key()).orElse("");
 
         Properties props = new Properties();
         if (!username.isBlank()) {

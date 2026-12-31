@@ -1,5 +1,7 @@
 package com.coldassurance.config;
 
+import com.coldassurance.constants.FrameworkEnums.ConfigKey;
+
 /**
  * Typed accessors for environment configuration used across UI, API, MQTT, and DB layers.
  * Values come from {@link ConfigReader}; credentials are never hardcoded.
@@ -21,42 +23,42 @@ public final class EnvironmentConfig {
     }
 
     public String baseUrl() {
-        String url = config.getRequired(FrameworkConstants.KEY_BASE_URL);
+        String url = config.getRequired(ConfigKey.BASE_URL.key());
         return url.endsWith("/") ? url : url + "/";
     }
 
     public String browser() {
-        return config.get(FrameworkConstants.KEY_BROWSER, "chrome");
+        return config.get(ConfigKey.BROWSER.key(), "chrome");
     }
 
     public boolean headless() {
-        return config.getBoolean(FrameworkConstants.KEY_HEADLESS, false);
+        return config.getBoolean(ConfigKey.HEADLESS.key(), false);
     }
 
     public int implicitWaitSeconds() {
-        return config.getInt(FrameworkConstants.KEY_IMPLICIT_WAIT, 0);
+        return config.getInt(ConfigKey.IMPLICIT_WAIT.key(), 0);
     }
 
     public int explicitWaitSeconds() {
-        return config.getInt(FrameworkConstants.KEY_EXPLICIT_WAIT, 15);
+        return config.getInt(ConfigKey.EXPLICIT_WAIT.key(), 15);
     }
 
     public int pageLoadTimeoutSeconds() {
-        return config.getInt(FrameworkConstants.KEY_PAGE_LOAD_TIMEOUT, 30);
+        return config.getInt(ConfigKey.PAGE_LOAD_TIMEOUT.key(), 30);
     }
 
     /**
      * API base URI. Empty until the development team confirms the API gateway URL.
      */
     public String apiBaseUri() {
-        return config.get(FrameworkConstants.KEY_API_BASE_URI, "");
+        return config.get(ConfigKey.API_BASE_URI.key(), "");
     }
 
     /**
      * MQTT broker URL. Empty until an approved isolated test broker is confirmed.
      */
     public String mqttBrokerUrl() {
-        return config.get(FrameworkConstants.KEY_MQTT_BROKER_URL, "");
+        return config.get(ConfigKey.MQTT_BROKER_URL.key(), "");
     }
 
     public String windowMaximize() {
@@ -80,7 +82,7 @@ public final class EnvironmentConfig {
      * Resolved only from environment variable {@code CA_AUTH_TOKEN} (or system property).
      */
     public String authToken() {
-        return config.getOptional(FrameworkConstants.KEY_AUTH_TOKEN).orElse("");
+        return config.getOptional(ConfigKey.AUTH_TOKEN.key()).orElse("");
     }
 
     public boolean hasAuthToken() {
