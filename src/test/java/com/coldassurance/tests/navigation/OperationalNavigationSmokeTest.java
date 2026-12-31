@@ -1,7 +1,7 @@
 package com.coldassurance.tests.navigation;
 
-import com.coldassurance.config.AppRoutes;
 import com.coldassurance.config.TestRole;
+import com.coldassurance.constants.FrameworkEnums.AppRoute;
 import com.coldassurance.pages.AdministrationPage;
 import com.coldassurance.pages.AlarmsPage;
 import com.coldassurance.pages.AssetsPage;
@@ -39,15 +39,15 @@ public class OperationalNavigationSmokeTest extends BaseUiTest {
     @DataProvider(name = "operationalModules")
     public Object[][] operationalModules() {
         return new Object[][]{
-                {"Triage board", AppRoutes.TRIAGE_BOARD},
-                {"Assets", AppRoutes.ASSETS},
-                {"Alarms", AppRoutes.ALARMS},
-                {"Incidents & QA", AppRoutes.INCIDENTS_AND_QA},
-                {"History", AppRoutes.HISTORY},
-                {"Reports", AppRoutes.REPORTS},
-                {"Maintenance", AppRoutes.MAINTENANCE},
-                {"Map", AppRoutes.MAP},
-                {"Administration", AppRoutes.ADMINISTRATION}
+                {AppRoute.TRIAGE_BOARD},
+                {AppRoute.ASSETS},
+                {AppRoute.ALARMS},
+                {AppRoute.INCIDENTS_AND_QA},
+                {AppRoute.HISTORY},
+                {AppRoute.REPORTS},
+                {AppRoute.MAINTENANCE},
+                {AppRoute.MAP},
+                {AppRoute.ADMINISTRATION}
         };
     }
 
@@ -55,10 +55,12 @@ public class OperationalNavigationSmokeTest extends BaseUiTest {
             description = "Verify an unauthenticated operational route shows the sign-in gate")
     @Story("Unauthenticated operational routes show sign-in gate")
     @Description("Deep-linking to confirmed SPA routes without a session must not expose workspace content.")
-    public void unauthenticatedOperationalRouteShowsSignInGate(String moduleName, String path) {
+    public void unauthenticatedOperationalRouteShowsSignInGate(AppRoute route) {
+        String moduleName = route.displayName();
+        String path = route.path();
         new LoginPage().open();
         NavigationPage navigation = new NavigationPage();
-        navigation.navigateToHash(AppRoutes.asHash(path));
+        navigation.navigateToHash(route.asHash());
 
         LoginPage loginPage = new LoginPage();
         Assert.assertTrue(
@@ -157,14 +159,14 @@ public class OperationalNavigationSmokeTest extends BaseUiTest {
                         + orgPage.currentUrl());
         Assert.assertTrue(orgPage.isIsolatedFromOperationalNav()
                         || (orgPage.isPlatformHomeVisible()
-                        && !new NavigationPage().isNavLinkVisible(AppRoutes.NAME_TRIAGE)),
+                        && !new NavigationPage().isNavLinkVisible(AppRoute.TRIAGE_BOARD.displayName())),
                 "Organisation portal appears to expose operational Triage/Assets navigation");
     }
 
     @Test(groups = {"regression", "smoke", "ui", "navigation"},
             description = "Verify the confirmed route catalogue covers nine operational modules")
     @Story("Confirmed route catalogue is non-empty")
-    @Description("Sanity check that AppRoutes matches SPA bundle discoveries used by page objects.")
+    @Description("Sanity check that FrameworkEnums.AppRoute matches SPA bundle discoveries used by page objects.")
     public void confirmedRouteCatalogueCoversNineOperationalModules() {
         WorkspacePage[] pages = {
                 new TriageBoardPage(),

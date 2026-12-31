@@ -1,6 +1,6 @@
 package com.coldassurance.reporting;
 
-import com.coldassurance.api.ApiEndpoints;
+import com.coldassurance.constants.FrameworkEnums.HttpHeader;
 import io.qameta.allure.Allure;
 import io.restassured.response.Response;
 
@@ -13,7 +13,7 @@ public final class ApiAttachment {
     }
 
     public static void attach(Response response) {
-        String requestId = response.getHeader(ApiEndpoints.HEADER_REQUEST_ID);
+        String requestId = response.getHeader(HttpHeader.REQUEST_ID.value());
         StringBuilder summary = new StringBuilder();
         summary.append("status=").append(response.statusCode()).append(System.lineSeparator());
         summary.append("timeMs=").append(response.time()).append(System.lineSeparator());

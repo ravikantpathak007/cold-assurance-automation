@@ -1,55 +1,49 @@
 package com.coldassurance.config;
 
+import com.coldassurance.constants.FrameworkEnums.AppRoute;
+
 /**
- * Confirmed hash routes extracted from the QA SPA bundle
- * ({@code assets/index-*.js} on https://coldchain-qa.kadellabs.com/).
- * <p>
- * Do not invent additional paths. Update only after re-inspecting the live app.
+ * @deprecated Use {@link com.coldassurance.constants.FrameworkEnums.AppRoute} instead.
+ * Kept as a thin bridge so older imports keep compiling during migration.
  */
+@Deprecated(since = "1.0.0", forRemoval = false)
 public final class AppRoutes {
 
-    public static final String TRIAGE_BOARD = "/operations";
-    public static final String ASSETS = "/assets";
-    public static final String ALARMS = "/incidents";
-    public static final String INCIDENTS_AND_QA = "/assurance";
-    public static final String HISTORY = "/insights";
-    public static final String REPORTS = "/insights?section=reports";
-    public static final String MAINTENANCE = "/reliability";
-    public static final String MAP = "/map";
-    public static final String ADMINISTRATION = "/setup";
-    public static final String DEVICE_SECURITY = "/system";
+    public static final String TRIAGE_BOARD = AppRoute.TRIAGE_BOARD.path();
+    public static final String ASSETS = AppRoute.ASSETS.path();
+    public static final String ALARMS = AppRoute.ALARMS.path();
+    public static final String INCIDENTS_AND_QA = AppRoute.INCIDENTS_AND_QA.path();
+    public static final String HISTORY = AppRoute.HISTORY.path();
+    public static final String REPORTS = AppRoute.REPORTS.path();
+    public static final String MAINTENANCE = AppRoute.MAINTENANCE.path();
+    public static final String MAP = AppRoute.MAP.path();
+    public static final String ADMINISTRATION = AppRoute.ADMINISTRATION.path();
+    public static final String DEVICE_SECURITY = AppRoute.DEVICE_SECURITY.path();
+    public static final String TENANT_PREVIEW = AppRoute.TENANT_PREVIEW.path();
+    public static final String TENANTS = AppRoute.TENANTS.path();
+    public static final String PLATFORM_DASHBOARD = AppRoute.PLATFORM_DASHBOARD.path();
+    public static final String PLATFORM_TENANTS = AppRoute.PLATFORM_TENANTS.path();
+    public static final String PLATFORM_CREATE = AppRoute.PLATFORM_CREATE.path();
+    public static final String PROFILE = AppRoute.PROFILE.path();
 
-    /** Organisation Superadmin tenant selection / preview entry (legacy aliases). */
-    public static final String TENANT_PREVIEW = "/tenant-preview";
-    public static final String TENANTS = "/tenants";
-
-    /** Organisation Superadmin platform routes (live-confirmed 2026-12-29). */
-    public static final String PLATFORM_DASHBOARD = "/platform/dashboard";
-    public static final String PLATFORM_TENANTS = "/platform/tenants";
-    public static final String PLATFORM_CREATE = "/platform/create";
-
-    public static final String PROFILE = "/profile";
-
-    /** Display names as defined in the SPA navigation arrays. */
-    public static final String NAME_TRIAGE = "Triage board";
-    public static final String NAME_ASSETS = "Assets";
-    public static final String NAME_ALARMS = "Alarms";
-    public static final String NAME_INCIDENTS_QA = "Incidents & QA";
-    public static final String NAME_HISTORY = "History";
-    public static final String NAME_REPORTS = "Reports";
-    public static final String NAME_MAINTENANCE = "Maintenance";
-    public static final String NAME_MAP = "Map";
-    public static final String NAME_ADMINISTRATION = "Administration";
-    public static final String NAME_ORG_HOME = "Organisation home";
-    public static final String NAME_PLATFORM_DASHBOARD = "Dashboard";
-    public static final String NAME_PLATFORM_TENANTS = "Tenants list";
-    public static final String NAME_PLATFORM_CREATE = "Create tenant";
+    public static final String NAME_TRIAGE = AppRoute.TRIAGE_BOARD.displayName();
+    public static final String NAME_ASSETS = AppRoute.ASSETS.displayName();
+    public static final String NAME_ALARMS = AppRoute.ALARMS.displayName();
+    public static final String NAME_INCIDENTS_QA = AppRoute.INCIDENTS_AND_QA.displayName();
+    public static final String NAME_HISTORY = AppRoute.HISTORY.displayName();
+    public static final String NAME_REPORTS = AppRoute.REPORTS.displayName();
+    public static final String NAME_MAINTENANCE = AppRoute.MAINTENANCE.displayName();
+    public static final String NAME_MAP = AppRoute.MAP.displayName();
+    public static final String NAME_ADMINISTRATION = AppRoute.ADMINISTRATION.displayName();
+    public static final String NAME_ORG_HOME = AppRoute.ORG_HOME.displayName();
+    public static final String NAME_PLATFORM_DASHBOARD = AppRoute.PLATFORM_DASHBOARD.displayName();
+    public static final String NAME_PLATFORM_TENANTS = AppRoute.PLATFORM_TENANTS.displayName();
+    public static final String NAME_PLATFORM_CREATE = AppRoute.PLATFORM_CREATE.displayName();
 
     private AppRoutes() {
     }
 
     public static String asHash(String path) {
-        String normalised = path.startsWith("/") ? path : "/" + path;
-        return "#" + normalised;
+        return AppRoute.asHash(path);
     }
 }

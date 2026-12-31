@@ -17,7 +17,7 @@ Goal: automate the NEW TEST CASES listed below, then compile and EXECUTE them ag
 ## Context — read first
 - Framework guide: docs/FRAMEWORK_GUIDE.md
 - Quick start / suites: README.md
-- Confirmed SPA routes: com.coldassurance.config.AppRoutes (do not invent routes)
+- Confirmed SPA routes / shared constants: com.coldassurance.constants.FrameworkEnums (AppRoute, ApiEndpoint, … — do not invent routes)
 - UI base: com.coldassurance.tests.base.BaseUiTest + com.coldassurance.pages.BasePage
 - Login: requireAuthenticatedSession(TestRole) → GatewayLoginFlow (Cognito only)
 - Element inventory: pages.inventory.PageElementCatalogs + tests.coverage.PageElementCoverageTest

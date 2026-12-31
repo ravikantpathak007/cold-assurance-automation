@@ -1,5 +1,7 @@
 package com.coldassurance.config;
 
+import com.coldassurance.constants.FrameworkEnums.ConfigKey;
+import com.coldassurance.constants.FrameworkEnums.Project;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -35,8 +37,8 @@ public final class ConfigReader {
 
     private ConfigReader() {
         this.activeEnvironment = resolveEnvironment();
-        loadPropertiesFile(FrameworkConstants.DEFAULT_ENVIRONMENT);
-        if (!FrameworkConstants.DEFAULT_ENVIRONMENT.equalsIgnoreCase(activeEnvironment)) {
+        loadPropertiesFile(Project.DEFAULT_ENVIRONMENT.value());
+        if (!Project.DEFAULT_ENVIRONMENT.value().equalsIgnoreCase(activeEnvironment)) {
             loadPropertiesFile(activeEnvironment);
         }
         loadLocalSecretsFile();
@@ -105,21 +107,21 @@ public final class ConfigReader {
     }
 
     private String resolveEnvironment() {
-        String fromSystem = System.getProperty(FrameworkConstants.KEY_ENVIRONMENT);
+        String fromSystem = System.getProperty(ConfigKey.ENVIRONMENT.key());
         if (isPresent(fromSystem)) {
             return fromSystem.trim().toLowerCase(Locale.ROOT);
         }
-        String fromEnv = System.getenv(toEnvVarName(FrameworkConstants.KEY_ENVIRONMENT));
+        String fromEnv = System.getenv(toEnvVarName(ConfigKey.ENVIRONMENT.key()));
         if (isPresent(fromEnv)) {
             return fromEnv.trim().toLowerCase(Locale.ROOT);
         }
-        return FrameworkConstants.DEFAULT_ENVIRONMENT;
+        return Project.DEFAULT_ENVIRONMENT.value();
     }
 
     private void loadPropertiesFile(String environment) {
-        String resourcePath = FrameworkConstants.CONFIG_RESOURCE_DIR
+        String resourcePath = Project.CONFIG_RESOURCE_DIR.value()
                 + environment
-                + FrameworkConstants.PROPERTIES_EXTENSION;
+                + Project.PROPERTIES_EXTENSION.value();
         try (InputStream stream = Thread.currentThread()
                 .getContextClassLoader()
                 .getResourceAsStream(resourcePath)) {
@@ -207,7 +209,7 @@ public final class ConfigReader {
      * Maps {@code base.url} → {@code CA_BASE_URL}.
      */
     public static String toEnvVarName(String key) {
-        return FrameworkConstants.ENV_VAR_PREFIX
+        return Project.ENV_VAR_PREFIX.value()
                 + key.replace('.', '_').toUpperCase(Locale.ROOT);
     }
 

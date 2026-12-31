@@ -4,6 +4,9 @@ This guide explains **what this project is**, **how it is organised**, **how a t
 
 If you only need short commands, start with the root [`README.md`](../README.md). This document is the deeper onboarding walkthrough.
 
+**Joining the team (clone → run → Teams)?** Use:  
+[`TEAM_SETUP_GUIDE.md`](TEAM_SETUP_GUIDE.md)
+
 **Automating new cases with an AI agent?** Use the ready-made prompt:  
 [`PROMPT_AUTOMATE_AND_RUN_NEW_TESTS.md`](PROMPT_AUTOMATE_AND_RUN_NEW_TESTS.md)
 
@@ -158,17 +161,18 @@ cold-assurance-automation/
 │   └── *.csv
 └── src/
     ├── main/java/com/coldassurance/   # Framework code (reusable by tests)
-    │   ├── api/                       # REST Assured client helpers
-    │   ├── config/                    # Env config, routes, roles, auth session
-    │   ├── database/                  # Read-only JDBC helpers
-    │   ├── driver/                    # WebDriver factory + ThreadLocal manager
-    │   ├── listeners/                 # TestNG listeners (screenshots, suite reports)
-    │   ├── models/                    # Shared data models
-    │   ├── mqtt/                      # MQTT client + safety refusal
-    │   ├── pages/                     # Page Objects (UI screens)
-    │   │   └── inventory/             # Element catalogs for coverage asserts
-    │   ├── reporting/                 # HTML / Teams / email / failed-suite publisher
-    │   └── utils/                     # Waits, logging, screenshots, etc.
+│   ├── api/                       # REST Assured client helpers
+│   ├── constants/                 # FrameworkEnums (routes, API, config keys, …)
+│   ├── config/                    # Env config, TestRole, AuthSession
+│   ├── database/                  # Read-only JDBC helpers
+│   ├── driver/                    # WebDriver factory + ThreadLocal manager
+│   ├── listeners/                 # TestNG listeners (screenshots, suite reports)
+│   ├── models/                    # Shared data models
+│   ├── mqtt/                      # MQTT client + safety refusal
+│   ├── pages/                     # Page Objects (UI screens)
+│   │   └── inventory/             # Element catalogs for coverage asserts
+│   ├── reporting/                 # HTML / Teams / email / failed-suite publisher
+│   └── utils/                     # Waits, logging, screenshots, etc.
     └── test/
         ├── java/com/coldassurance/tests/  # Actual @Test classes
         │   ├── base/                  # BaseUiTest + foundation / guard tests
@@ -250,7 +254,7 @@ Test method
 | `BaseUiTest` | `tests.base` | Parent of UI tests; driver start/stop + login helper |
 | `DriverFactory` / `DriverManager` | `driver` | Create browser; store WebDriver in ThreadLocal |
 | `ConfigReader` / `EnvironmentConfig` | `config` | Load properties with override layers |
-| `AppRoutes` | `config` | Confirmed SPA hash paths only |
+| `FrameworkEnums` | `constants` | All shared constants as nested enums (`AppRoute`, `ApiEndpoint`, `ConfigKey`, …) |
 | `AuthSession` / `TestRole` | `config` | Credentials and roles (Production Head, Org Superadmin) |
 | `BasePage` | `pages` | Shared waits, clicks, hash navigation |
 | `GatewayLoginFlow` | `pages` | Full Cognito login from landing |
@@ -335,7 +339,7 @@ Keeps locators and clicks in one place. When the UI changes, you update the page
 // Page (src/main/.../pages/AssetsPage.java)
 public class AssetsPage extends BasePage {
     public AssetsPage open() {
-        navigateToHash(AppRoutes.ASSETS);  // #/assets
+        navigateToHash(AppRoute.ASSETS.asHash());  // #/assets
         return this;
     }
 
@@ -362,11 +366,11 @@ public class AssetsModuleTest extends BaseUiTest {
 - `waitForApplicationShell()` — wait for “Checking signed-in session” splash to clear
 - `click` / `jsClick` / `type` / waits — consistent interaction helpers
 
-### Confirmed routes (`AppRoutes`)
+### Confirmed routes (`FrameworkEnums.AppRoute`)
 
-Only routes verified from the live SPA belong here. Examples:
+Only routes verified from the live SPA belong in `FrameworkEnums.AppRoute`. Examples:
 
-| Constant | Hash path | Module |
+| Enum constant | Hash path | Module |
 |---|---|---|
 | `TRIAGE_BOARD` | `/operations` | Triage board |
 | `ASSETS` | `/assets` | Assets |
@@ -380,7 +384,10 @@ Only routes verified from the live SPA belong here. Examples:
 | `PROFILE` | `/profile` | My profile |
 | `PLATFORM_*` | `/platform/...` | Org Superadmin |
 
-Do **not** invent new routes. Re-inspect the live app, then update `AppRoutes`.
+Use `AppRoute.ASSETS.path()`, `.displayName()`, and `.asHash()`.  
+Do **not** invent new routes. Re-inspect the live app, then add a value to `FrameworkEnums.AppRoute`.
+
+All other shared constants (API paths, config keys, triage columns, report types) also live in [`FrameworkEnums`](../src/main/java/com/coldassurance/constants/FrameworkEnums.java).
 
 ### Workspace chrome
 
@@ -583,7 +590,7 @@ If a scenario requires a write, document it and get approval first.
 
 ### Step 1 — Confirm the route and UI
 
-- Use `AppRoutes.MAINTENANCE` (`#/reliability`) if already confirmed.
+- Use `AppRoute.MAINTENANCE` (`#/reliability`) if already confirmed.
 - Inspect the live QA app; note stable locators (text, `aria-label`, CSS).
 
 ### Step 2 — Extend or create the page object
@@ -652,11 +659,13 @@ If you introduced new required controls, add them to `PageElementCatalogs` and k
 | Doc / file | When to use it |
 |---|---|
 | [`README.md`](../README.md) | Quick commands, secrets table, Teams/email setup |
+| [`TEAM_SETUP_GUIDE.md`](TEAM_SETUP_GUIDE.md) | Clone → setup → run → Teams report (for teammates) |
 | [`PROMPT_AUTOMATE_AND_RUN_NEW_TESTS.md`](PROMPT_AUTOMATE_AND_RUN_NEW_TESTS.md) | Copy-paste AI prompt to add + execute new cases |
 | [`docs/ui-element-inventory.md`](ui-element-inventory.md) | Required/optional controls per page |
 | [`docs/ui-exploration-gap-analysis.md`](ui-exploration-gap-analysis.md) | Known gaps / what is still missing |
 | `docs/*coverage*.csv` / gap CSVs | Coverage matrices for planning new cases |
 | `testng-regression.xml` / `testng-bvt.xml` | Exact packages and groups included |
+| `FrameworkEnums.java` | Nested enums for routes, API, config keys, triage columns, report types |
 | `BaseUiTest`, `BasePage`, `GatewayLoginFlow` | Patterns to copy for new work |
 | `azure-pipelines.yml` | CI wiring (needs agent pool + secret variable group) |
 

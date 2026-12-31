@@ -2,7 +2,7 @@ package com.coldassurance.tests.base;
 
 import com.coldassurance.config.ConfigReader;
 import com.coldassurance.config.EnvironmentConfig;
-import com.coldassurance.config.FrameworkConstants;
+import com.coldassurance.constants.FrameworkEnums.ConfigKey;
 import com.coldassurance.reporting.ReportContext;
 import com.coldassurance.utils.LoggerUtil;
 import io.qameta.allure.Description;
@@ -81,14 +81,14 @@ public class FrameworkFoundationTest {
         ConfigReader reader = ConfigReader.getInstance();
 
         // Without CA_AUTH_TOKEN / CA_DB_PASSWORD set, these must be empty — not hardcoded.
-        Assert.assertTrue(reader.getOptional(FrameworkConstants.KEY_AUTH_TOKEN).isEmpty()
-                        || System.getenv(ConfigReader.toEnvVarName(FrameworkConstants.KEY_AUTH_TOKEN)) != null
-                        || System.getProperty(FrameworkConstants.KEY_AUTH_TOKEN) != null,
+        Assert.assertTrue(reader.getOptional(ConfigKey.AUTH_TOKEN.key()).isEmpty()
+                        || System.getenv(ConfigReader.toEnvVarName(ConfigKey.AUTH_TOKEN.key())) != null
+                        || System.getProperty(ConfigKey.AUTH_TOKEN.key()) != null,
                 "Auth token must only resolve from env/system property, never from committed files");
 
-        Assert.assertTrue(reader.getOptional(FrameworkConstants.KEY_DB_PASSWORD).isEmpty()
-                        || System.getenv(ConfigReader.toEnvVarName(FrameworkConstants.KEY_DB_PASSWORD)) != null
-                        || System.getProperty(FrameworkConstants.KEY_DB_PASSWORD) != null,
+        Assert.assertTrue(reader.getOptional(ConfigKey.DB_PASSWORD.key()).isEmpty()
+                        || System.getenv(ConfigReader.toEnvVarName(ConfigKey.DB_PASSWORD.key())) != null
+                        || System.getProperty(ConfigKey.DB_PASSWORD.key()) != null,
                 "DB password must only resolve from env/system property");
 
         LOG.info("Sensitive-key isolation check passed (no committed credentials detected).");
@@ -101,6 +101,6 @@ public class FrameworkFoundationTest {
     public void envVarNamingConventionIsConsistent() {
         Assert.assertEquals(ConfigReader.toEnvVarName("base.url"), "CA_BASE_URL");
         Assert.assertEquals(ConfigReader.toEnvVarName("auth.token"), "CA_AUTH_TOKEN");
-        Assert.assertEquals(ConfigReader.toEnvVarName(FrameworkConstants.KEY_ENVIRONMENT), "CA_ENVIRONMENT");
+        Assert.assertEquals(ConfigReader.toEnvVarName(ConfigKey.ENVIRONMENT.key()), "CA_ENVIRONMENT");
     }
 }

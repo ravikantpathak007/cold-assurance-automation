@@ -1,6 +1,6 @@
 package com.coldassurance.pages;
 
-import com.coldassurance.config.AppRoutes;
+import com.coldassurance.constants.FrameworkEnums.AppRoute;
 import com.coldassurance.utils.WaitUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -38,12 +38,12 @@ public class AssetsPage extends WorkspacePage {
 
     @Override
     public String expectedHashFragment() {
-        return AppRoutes.ASSETS;
+        return AppRoute.ASSETS.path();
     }
 
     @Override
     public String moduleDisplayName() {
-        return AppRoutes.NAME_ASSETS;
+        return AppRoute.ASSETS.displayName();
     }
 
     public AssetsPage open() {

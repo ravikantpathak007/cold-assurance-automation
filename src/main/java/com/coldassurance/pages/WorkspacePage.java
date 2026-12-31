@@ -1,6 +1,6 @@
 package com.coldassurance.pages;
 
-import com.coldassurance.config.AppRoutes;
+import com.coldassurance.constants.FrameworkEnums.AppRoute;
 import com.coldassurance.utils.WaitUtils;
 import org.openqa.selenium.By;
 
@@ -37,7 +37,7 @@ public abstract class WorkspacePage extends BasePage {
      * Opens this module via hash navigation from the base URL.
      */
     public WorkspacePage openModule() {
-        navigateToHash(AppRoutes.asHash(expectedHashFragment()));
+        navigateToHash(AppRoute.asHash(expectedHashFragment()));
         return this;
     }
 

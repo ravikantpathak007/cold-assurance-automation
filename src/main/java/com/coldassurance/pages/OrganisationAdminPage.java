@@ -1,6 +1,6 @@
 package com.coldassurance.pages;
 
-import com.coldassurance.config.AppRoutes;
+import com.coldassurance.constants.FrameworkEnums.AppRoute;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
@@ -47,16 +47,16 @@ public class OrganisationAdminPage extends WorkspacePage {
 
     @Override
     public String expectedHashFragment() {
-        return AppRoutes.PLATFORM_DASHBOARD;
+        return AppRoute.PLATFORM_DASHBOARD.path();
     }
 
     @Override
     public String moduleDisplayName() {
-        return AppRoutes.NAME_PLATFORM_DASHBOARD;
+        return AppRoute.PLATFORM_DASHBOARD.displayName();
     }
 
     public OrganisationAdminPage open() {
-        navigateToHash(AppRoutes.asHash(AppRoutes.PLATFORM_DASHBOARD));
+        navigateToHash(AppRoute.PLATFORM_DASHBOARD.asHash());
         waitForApplicationShell();
         return this;
     }
@@ -65,7 +65,7 @@ public class OrganisationAdminPage extends WorkspacePage {
         if (isDisplayed(NAV_DASHBOARD)) {
             click(NAV_DASHBOARD);
         } else {
-            navigateToHash(AppRoutes.asHash(AppRoutes.PLATFORM_DASHBOARD));
+            navigateToHash(AppRoute.PLATFORM_DASHBOARD.asHash());
         }
         waitForApplicationShell();
         return this;
@@ -75,7 +75,7 @@ public class OrganisationAdminPage extends WorkspacePage {
         if (isDisplayed(NAV_TENANTS)) {
             click(NAV_TENANTS);
         } else {
-            navigateToHash(AppRoutes.asHash(AppRoutes.PLATFORM_TENANTS));
+            navigateToHash(AppRoute.PLATFORM_TENANTS.asHash());
         }
         waitForApplicationShell();
         return this;
@@ -85,14 +85,14 @@ public class OrganisationAdminPage extends WorkspacePage {
         if (isDisplayed(NAV_CREATE)) {
             click(NAV_CREATE);
         } else {
-            navigateToHash(AppRoutes.asHash(AppRoutes.PLATFORM_CREATE));
+            navigateToHash(AppRoute.PLATFORM_CREATE.asHash());
         }
         waitForApplicationShell();
         return this;
     }
 
     public OrganisationAdminPage openTenantsAlias() {
-        navigateToHash(AppRoutes.asHash(AppRoutes.TENANTS));
+        navigateToHash(AppRoute.TENANTS.asHash());
         waitForApplicationShell();
         return this;
     }
@@ -206,8 +206,8 @@ public class OrganisationAdminPage extends WorkspacePage {
 
     public boolean isIsolatedFromOperationalNav() {
         NavigationPage nav = new NavigationPage();
-        boolean triageVisible = nav.isNavLinkVisible(AppRoutes.NAME_TRIAGE);
-        boolean assetsVisible = nav.isNavLinkVisible(AppRoutes.NAME_ASSETS);
+        boolean triageVisible = nav.isNavLinkVisible(AppRoute.TRIAGE_BOARD.displayName());
+        boolean assetsVisible = nav.isNavLinkVisible(AppRoute.ASSETS.displayName());
         return (isPlatformHomeVisible() || isDashboardVisible()) && !triageVisible && !assetsVisible;
     }
 

@@ -1,6 +1,6 @@
 package com.coldassurance.pages;
 
-import com.coldassurance.config.AppRoutes;
+import com.coldassurance.constants.FrameworkEnums.AppRoute;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
@@ -26,12 +26,12 @@ public class MaintenancePage extends WorkspacePage {
 
     @Override
     public String expectedHashFragment() {
-        return AppRoutes.MAINTENANCE;
+        return AppRoute.MAINTENANCE.path();
     }
 
     @Override
     public String moduleDisplayName() {
-        return AppRoutes.NAME_MAINTENANCE;
+        return AppRoute.MAINTENANCE.displayName();
     }
 
     public MaintenancePage open() {

@@ -1,14 +1,17 @@
 package com.coldassurance.pages;
 
-import com.coldassurance.config.AppRoutes;
+import com.coldassurance.constants.FrameworkEnums.AppRoute;
+import com.coldassurance.constants.FrameworkEnums.TriageColumn;
 import com.coldassurance.utils.WaitUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 /**
  * Triage board module — SPA path {@code #/operations} (nav name: Triage board).
@@ -16,11 +19,21 @@ import java.util.regex.Pattern;
  */
 public class TriageBoardPage extends WorkspacePage {
 
-    public static final String COLUMN_NEEDS_ACK = "Needs acknowledgement";
-    public static final String COLUMN_INVESTIGATING = "Acknowledged · investigating";
-    public static final String COLUMN_AWAITING_REVIEW = "Recovered · awaiting review";
-    public static final String COLUMN_MONITORING_UNAVAILABLE = "Monitoring unavailable";
-    public static final String COLUMN_WITHIN_LIMIT = "Within limit";
+    /** @deprecated Use {@link TriageColumn#title()} instead. */
+    @Deprecated
+    public static final String COLUMN_NEEDS_ACK = TriageColumn.NEEDS_ACK.title();
+    /** @deprecated Use {@link TriageColumn#title()} instead. */
+    @Deprecated
+    public static final String COLUMN_INVESTIGATING = TriageColumn.INVESTIGATING.title();
+    /** @deprecated Use {@link TriageColumn#title()} instead. */
+    @Deprecated
+    public static final String COLUMN_AWAITING_REVIEW = TriageColumn.AWAITING_REVIEW.title();
+    /** @deprecated Use {@link TriageColumn#title()} instead. */
+    @Deprecated
+    public static final String COLUMN_MONITORING_UNAVAILABLE = TriageColumn.MONITORING_UNAVAILABLE.title();
+    /** @deprecated Use {@link TriageColumn#title()} instead. */
+    @Deprecated
+    public static final String COLUMN_WITHIN_LIMIT = TriageColumn.WITHIN_LIMIT.title();
 
     private static final By BOARD = By.cssSelector("section.triage-board[aria-label='Triage board']");
     private static final By PAGE_HEADING = By.xpath(
@@ -39,12 +52,12 @@ public class TriageBoardPage extends WorkspacePage {
 
     @Override
     public String expectedHashFragment() {
-        return AppRoutes.TRIAGE_BOARD;
+        return AppRoute.TRIAGE_BOARD.path();
     }
 
     @Override
     public String moduleDisplayName() {
-        return AppRoutes.NAME_TRIAGE;
+        return AppRoute.TRIAGE_BOARD.displayName();
     }
 
     public TriageBoardPage open() {
@@ -118,11 +131,10 @@ public class TriageBoardPage extends WorkspacePage {
 
     public boolean hasExpectedKanbanColumns() {
         List<String> titles = columnTitles();
-        return titles.contains(COLUMN_NEEDS_ACK)
-                && titles.contains(COLUMN_INVESTIGATING)
-                && titles.contains(COLUMN_AWAITING_REVIEW)
-                && titles.contains(COLUMN_MONITORING_UNAVAILABLE)
-                && titles.contains(COLUMN_WITHIN_LIMIT);
+        List<String> expected = Arrays.stream(TriageColumn.values())
+                .map(TriageColumn::title)
+                .collect(Collectors.toList());
+        return titles.containsAll(expected);
     }
 
     public int columnItemCount(String columnTitle) {

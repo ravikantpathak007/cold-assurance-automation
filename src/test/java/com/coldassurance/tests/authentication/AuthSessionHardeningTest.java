@@ -1,6 +1,6 @@
 package com.coldassurance.tests.authentication;
 
-import com.coldassurance.config.AppRoutes;
+import com.coldassurance.constants.FrameworkEnums.AppRoute;
 import com.coldassurance.config.TestRole;
 import com.coldassurance.pages.GatewayLoginFlow;
 import com.coldassurance.pages.LoginPage;
@@ -69,7 +69,7 @@ public class AuthSessionHardeningTest extends BaseUiTest {
         LoginPage loginPage = new LoginPage();
         Assert.assertTrue(
                 loginPage.isAuthModalDisplayed() || loginPage.isSignInEntryPointVisible(),
-                "Deep-link to " + AppRoutes.TRIAGE_BOARD
+                "Deep-link to " + AppRoute.TRIAGE_BOARD.path()
                         + " after logout must show the gateway sign-in gate");
     }
 

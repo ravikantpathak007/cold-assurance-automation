@@ -15,11 +15,16 @@ Enterprise Java automation for the **Cold Assurance** IoT cold-chain platform.
 | CI/CD | Azure DevOps (`azure-pipelines.yml`) |
 | Auth | Cognito gateway (`idp: cognito` via `GET /auth/session`) |
 
-**New to this repo?** Read the full beginner onboarding guide:  
-[`docs/FRAMEWORK_GUIDE.md`](docs/FRAMEWORK_GUIDE.md) — project structure, how layers work, setup, running suites, writing tests, reporting, and safety rules.
+**New teammate? Start here:**  
+[`docs/TEAM_SETUP_GUIDE.md`](docs/TEAM_SETUP_GUIDE.md) — clone → secrets → run tests → Teams workflow reports.
+
+**Framework deep dive:**  
+[`docs/FRAMEWORK_GUIDE.md`](docs/FRAMEWORK_GUIDE.md) — project structure, how layers work, writing tests, safety rules.
 
 **Automate + run new cases (AI prompt):**  
 [`docs/PROMPT_AUTOMATE_AND_RUN_NEW_TESTS.md`](docs/PROMPT_AUTOMATE_AND_RUN_NEW_TESTS.md) — copy-paste prompt for Cursor/Agent to implement and execute new tests safely.
+
+**Repo:** https://github.com/ravikantpathak007/cold-assurance-automation
 
 ---
 
@@ -169,17 +174,52 @@ Interactive UI login drives Cognito hosted UI (`*.amazoncognito.com`): Username 
 ## Architecture
 
 ```
-config/          Environment + AppRoutes + AuthSession
+constants/       FrameworkEnums — all shared constants as nested enums
+config/          Environment + AuthSession + TestRole (+ deprecated bridges)
 driver/          ThreadLocal WebDriver factory
-pages/           POM (Login + 9 operational + Org Admin)
+pages/           POM (Login + operational modules + Org Admin)
 api/             REST Assured client (confirmed endpoints only)
 mqtt/            Paho publisher/subscriber with QA-broker refusal
 database/        Read-only JDBC
 listeners/       TestNG + screenshots
-reporting/       Allure attachments
+reporting/       HTML / Teams / Allure
 ```
 
 Config layering: classpath properties → `-D` system properties → `CA_*` env vars. Sensitive keys are stripped from committed files.
+
+### Framework enums (`FrameworkEnums`)
+
+All shared string constants live in one place:
+
+[`src/main/java/com/coldassurance/constants/FrameworkEnums.java`](src/main/java/com/coldassurance/constants/FrameworkEnums.java)
+
+| Nested enum | Purpose | Example |
+|---|---|---|
+| `Project` | Project name, default env, config resource naming | `Project.DEFAULT_ENVIRONMENT.value()` |
+| `ConfigKey` | Property / env keys | `ConfigKey.BASE_URL.key()` → `base.url` |
+| `ArtifactDir` | Local dirs (`screenshots`, `logs`, `reports`) | `ArtifactDir.SCREENSHOTS.path()` |
+| `AppRoute` | SPA hash routes + nav labels | `AppRoute.ASSETS.path()` / `.displayName()` / `.asHash()` |
+| `ApiEndpoint` | Confirmed API paths | `ApiEndpoint.AUTH_SESSION.path()` |
+| `HttpHeader` | Response headers used in asserts | `HttpHeader.REQUEST_ID.value()` |
+| `TriageColumn` | Triage board column titles | `TriageColumn.NEEDS_ACK.title()` |
+| `ReportType` | Reports catalog type labels | `ReportType.labels()` |
+
+**Auth roles** remain a dedicated enum: `com.coldassurance.config.TestRole` (`PRODUCTION_HEAD`, `ORG_SUPERADMIN`).
+
+**Usage in new code:**
+
+```java
+import com.coldassurance.constants.FrameworkEnums.AppRoute;
+import com.coldassurance.constants.FrameworkEnums.ApiEndpoint;
+
+navigateToHash(AppRoute.ASSETS.asHash());
+Assert.assertEquals(page.moduleDisplayName(), AppRoute.ASSETS.displayName());
+RequestBuilder.get(ApiEndpoint.AUTH_SESSION.path());
+```
+
+Do **not** invent new `AppRoute` / `ApiEndpoint` values — add them only after confirming the live QA SPA or API contract.
+
+Deprecated bridges (`AppRoutes`, `ApiEndpoints`, `FrameworkConstants`) still compile and delegate to these enums; prefer `FrameworkEnums` for all new work.
 
 ---
 
